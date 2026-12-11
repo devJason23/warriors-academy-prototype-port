@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import DATA from '../../components/schedule/schedule-data.json'
 
 /* ============================ tokens ============================ */
@@ -405,12 +405,44 @@ function ScheduleView({ groups, filter, today }) {
               <div style={{ fontFamily: MONO, fontSize: 10, color: C.faint }}>{total} event{total !== 1 ? 's' : ''}</div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {g.list.map((e, i) => <EntryCard key={i} entry={e} filter={filter} isAnchor={e === anchor} />)}
+              {g.list.map((e, i) => (
+                <Fragment key={i}>
+                  {e === anchor && <TodayBar today={today} />}
+                  <EntryCard entry={e} filter={filter} isAnchor={false} />
+                </Fragment>
+              ))}
             </div>
           </div>
         )
       })}
     </div>
+  )
+}
+
+// The marker the page jumps to on load — makes "you are here" unmistakable.
+function TodayBar({ today }) {
+  return (
+    <div data-today-anchor style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '4px 0 2px' }}>
+      <span style={{ width: 8, height: 8, borderRadius: '50%', background: C.green, boxShadow: `0 0 10px ${C.green}`, flex: 'none' }} />
+      <span style={{ fontFamily: MONO, fontSize: 11, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', color: C.greenHi, flex: 'none' }}>
+        Today{today ? ` · ${wd(today)} ${monShort(today)} ${dayNum(today)}` : ''}
+      </span>
+      <span style={{ flex: 1, height: 2, borderRadius: 1, background: `linear-gradient(90deg, ${C.green}, transparent)` }} />
+    </div>
+  )
+}
+
+// W/L + score chip for games that have results in the sheet.
+function ResultChip({ game, small }) {
+  if (!game || (!game.outcome && !game.score)) return null
+  const o = game.outcome
+  const col = o === 'W' ? C.greenHi : o === 'L' ? '#E07B6E' : C.muted2
+  const bg = o === 'W' ? '#0D1A12' : o === 'L' ? '#1A100F' : '#141516'
+  const bd = o === 'W' ? '#1F3A2C' : o === 'L' ? '#4A241E' : '#242727'
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: MONO, fontSize: small ? 10 : 11, fontWeight: 700, letterSpacing: '.04em', color: col, background: bg, border: `1px solid ${bd}`, borderRadius: 5, padding: small ? '1px 6px' : '2px 8px' }}>
+      {o || 'FINAL'}{game.score ? ` ${game.score}` : ''}
+    </span>
   )
 }
 
@@ -454,6 +486,7 @@ function EntryCard({ entry, filter, isAnchor }) {
         <div style={{ fontWeight: 700, fontSize: 16.5, lineHeight: 1.25, overflowWrap: 'anywhere' }}>{title}</div>
         <div style={{ fontFamily: MONO, fontSize: 11.5, color: C.muted, marginTop: 4, overflowWrap: 'anywhere' }}>{meta}</div>
         {(isGame && entry.game.tentative) && <div style={{ display: 'inline-block', marginTop: 8, fontFamily: MONO, fontSize: 10, color: C.amber, border: `1px dashed ${C.amberBorder}`, borderRadius: 5, padding: '2px 6px' }}>Tentative · TBD</div>}
+        {isGame && (entry.game.outcome || entry.game.score) ? <div style={{ marginTop: 8 }}><ResultChip game={entry.game} /></div> : null}
         <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap' }}>
           <a href={calLink(entry)} target="_blank" rel="noopener" style={{ fontFamily: MONO, fontSize: 11, color: C.greenHi }}>＋ Calendar</a>
           {showDir && <a href={dirLink(venue)} target="_blank" rel="noopener" style={{ fontFamily: MONO, fontSize: 11, color: C.muted2 }}>◎ Directions</a>}
@@ -549,6 +582,7 @@ function DayDetailRow({ it, filter }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: C.s2, border: `1px solid ${C.cardBorder}`, borderRadius: 8, padding: '8px 12px', flexWrap: 'wrap' }}>
         <Badge id={g.team} /><Pill kind={g.homeAway === 'home' ? 'home' : g.homeAway === 'away' ? 'away' : 'tbd'} />
         <span style={{ fontWeight: 700, fontSize: 14 }}>{g.opponent ? `vs ${g.opponent}` : 'TBD'}</span>
+        <ResultChip game={g} small />
         <span style={{ fontFamily: MONO, fontSize: 11, color: C.muted, width: '100%' }}>{g.time ? (g.timeTBD ? g.time + ' (TBD)' : g.time) : 'Time TBD'} · {g.location || 'TBD'}</span>
       </div>
     )
