@@ -523,6 +523,21 @@ function EntryCard({ entry, filter, isAnchor }) {
         </div>
         <div style={{ fontWeight: 700, fontSize: 16.5, lineHeight: 1.25, overflowWrap: 'anywhere' }}>{title}</div>
         <div style={{ fontFamily: MONO, fontSize: 11.5, color: C.muted, marginTop: 4, overflowWrap: 'anywhere' }}>{meta}</div>
+        {entry.kind === 'event' && entry.event.details && (
+          <div style={{ marginTop: 10, display: 'grid', gap: 8 }}>
+            {entry.event.details.filter((d) => filter === 'ALL' || d.team === filter).map((d) => (
+              <div key={d.team} style={{ fontFamily: MONO, fontSize: 11, color: C.muted, lineHeight: 1.7, overflowWrap: 'anywhere' }}>
+                <span style={{ color: C.text, fontWeight: 700 }}>{d.team}</span>
+                {d.note ? <span style={{ color: C.muted2 }}> · {d.note}</span> : null}
+                {d.games.map((g, i) => (
+                  <div key={i} style={{ paddingLeft: 12 }}>
+                    {g.when}{g.vs ? ` — vs ${g.vs}` : ''}{g.court ? ` · Court ${g.court}` : ''}{g.jersey ? ` · wear ${g.jersey.toLowerCase()}` : ''}{g.note ? ` · ${g.note}` : ''}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
         {isGame && entry.game.jersey && (
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6, fontFamily: MONO, fontSize: 10.5, letterSpacing: '.08em', color: C.muted2 }}>
             <span style={{ width: 10, height: 10, borderRadius: 3, flex: 'none', background: entry.game.jersey === 'Black' ? '#0A0A0A' : entry.game.jersey === 'White' ? '#F4F3F1' : C.gold, border: '1px solid #3A3C3C' }} />
