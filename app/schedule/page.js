@@ -182,6 +182,22 @@ export function ScheduleExplorer({ embed = false }) {
     jumpToToday()
   }, [view])
 
+  // floating "Today" pill: appears whenever the today marker is off-screen
+  const [showJump, setShowJump] = useState(false)
+  useEffect(() => {
+    if (embed) return
+    const onScroll = () => {
+      const el = rootRef.current && rootRef.current.querySelector('[data-today-anchor]')
+      if (!el) { setShowJump(false); return }
+      const r = el.getBoundingClientRect()
+      setShowJump(r.bottom < 0 || r.top > window.innerHeight - 40)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    onScroll()
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll) }
+  }, [embed, view])
+
   const teams = DATA.teams
 
   // unified entries for the schedule list
@@ -198,6 +214,9 @@ export function ScheduleExplorer({ embed = false }) {
       const start = dates.reduce((a, b) => (a < b ? a : b))
       const end = dates.reduce((a, b) => (a > b ? a : b))
       list.push({ kind: 'event', sort: start, date: start, start, end, event: e, teamFilter: filter === 'ALL' ? null : filter, teamsShown: filter === 'ALL' ? e.teams.map((t) => t.team) : [filter], nGames: dates.length })
+    }
+    for (const a of (data.activities || [])) {
+      list.push({ kind: 'activity', sort: a.date + (a.time || 'zz'), date: a.date, act: a })
     }
     list.sort((a, b) => (a.sort < b.sort ? -1 : 1))
     return list
@@ -301,6 +320,11 @@ export function ScheduleExplorer({ embed = false }) {
           </div>
         )}
       </div>
+      {!embed && showJump && (
+        <button onClick={jumpToToday} aria-label="Back to today" style={{ position: 'fixed', left: '50%', transform: 'translateX(-50%)', bottom: 20, zIndex: 60, display: 'flex', alignItems: 'center', gap: 8, fontFamily: MONO, fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: '#03150C', background: C.green, border: 'none', borderRadius: 999, padding: '11px 20px', cursor: 'pointer', boxShadow: '0 8px 28px rgba(0,0,0,.55)' }}>
+          <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#03150C' }} />Today
+        </button>
+      )}
       {/* Column counts live in a class (fed by --cols), not an inline
           grid-template-columns, so the site-wide mobile rule in globals.css that
           collapses inline grids to one column doesn't break the calendar. */}
@@ -456,9 +480,19 @@ function EntryCard({ entry, filter, isAnchor }) {
     badges = [g.team]
     title = g.opponent ? `vs ${g.opponent}` : 'TBD Opponent'
     venue = g.location || 'TBD'
-    meta = `${g.time ? (g.timeTBD ? g.time + ' (TBD)' : g.time) : 'Time TBD'} · ${venue}`
+    meta = `${g.time ? (g.timeTBD ? g.time + ' (TBD)' : g.time) : 'Time TBD'} · ${venue}${g.court ? ` · ${g.court} Ct` : ''}`
     dateISO = g.date
     showDir = pillKind !== 'home' && realVenue(venue)
+  } else if (entry.kind === 'activity') {
+    const a = entry.act
+    accent = '#5B7A9D'; tint = '#101316'
+    pillKind = null
+    badges = []
+    title = a.name
+    venue = a.location || ''
+    meta = `${a.time || ''}${a.endTime ? '–' + a.endTime : ''}${venue ? ' · ' + venue : ''}`
+    dateISO = a.date
+    showDir = false
   } else {
     const e = entry.event
     accent = e.kind === 'postseason' ? C.goldHi : C.gold
@@ -481,16 +515,28 @@ function EntryCard({ entry, filter, isAnchor }) {
       <div style={{ minWidth: 0, flex: 1 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6 }}>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{badges.map((b) => <Badge key={b} id={b} />)}</div>
-          <Pill kind={pillKind} />
+          {pillKind ? <Pill kind={pillKind} /> : (
+            <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 700, letterSpacing: '.08em', color: '#9FB6CE', background: '#15191E', border: '1px solid #26303B', borderRadius: 4, padding: '2px 6px', flex: 'none' }}>
+              {entry.act && entry.act.kind === 'practice' ? 'PRACTICE' : 'TEAM EVENT'}
+            </span>
+          )}
         </div>
         <div style={{ fontWeight: 700, fontSize: 16.5, lineHeight: 1.25, overflowWrap: 'anywhere' }}>{title}</div>
         <div style={{ fontFamily: MONO, fontSize: 11.5, color: C.muted, marginTop: 4, overflowWrap: 'anywhere' }}>{meta}</div>
+        {isGame && entry.game.jersey && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6, fontFamily: MONO, fontSize: 10.5, letterSpacing: '.08em', color: C.muted2 }}>
+            <span style={{ width: 10, height: 10, borderRadius: 3, flex: 'none', background: entry.game.jersey === 'Black' ? '#0A0A0A' : entry.game.jersey === 'White' ? '#F4F3F1' : C.gold, border: '1px solid #3A3C3C' }} />
+            WEAR {entry.game.jersey.toUpperCase()}
+          </div>
+        )}
         {(isGame && entry.game.tentative) && <div style={{ display: 'inline-block', marginTop: 8, fontFamily: MONO, fontSize: 10, color: C.amber, border: `1px dashed ${C.amberBorder}`, borderRadius: 5, padding: '2px 6px' }}>Tentative · TBD</div>}
         {isGame && (entry.game.outcome || entry.game.score) ? <div style={{ marginTop: 8 }}><ResultChip game={entry.game} /></div> : null}
-        <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap' }}>
-          <a href={calLink(entry)} target="_blank" rel="noopener" style={{ fontFamily: MONO, fontSize: 11, color: C.greenHi }}>＋ Calendar</a>
-          {showDir && <a href={dirLink(venue)} target="_blank" rel="noopener" style={{ fontFamily: MONO, fontSize: 11, color: C.muted2 }}>◎ Directions</a>}
-        </div>
+        {entry.kind !== 'activity' && (
+          <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap' }}>
+            <a href={calLink(entry)} target="_blank" rel="noopener" style={{ fontFamily: MONO, fontSize: 11, color: C.greenHi }}>＋ Calendar</a>
+            {showDir && <a href={dirLink(venue)} target="_blank" rel="noopener" style={{ fontFamily: MONO, fontSize: 11, color: C.muted2 }}>◎ Directions</a>}
+          </div>
+        )}
       </div>
     </div>
   )
@@ -513,6 +559,7 @@ function CalendarView({ data, filter, today, selDay, setSelDay }) {
       const dates = new Set(inc.flatMap((et) => et.dates))
       for (const iso of dates) add(iso, { type: e.kind === 'postseason' ? 'post' : 'tourn', color: col, event: e })
     }
+    for (const a of (data.activities || [])) add(a.date, { type: 'act', color: '#5B7A9D', act: a })
     return m
   }, [filter, data])
 
@@ -576,6 +623,16 @@ function CalMonth({ y, mo, dayMap, selDay, setSelDay, filter, isCurrent }) {
 }
 
 function DayDetailRow({ it, filter }) {
+  if (it.type === 'act') {
+    const a = it.act
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: C.s2, border: `1px solid ${C.cardBorder}`, borderRadius: 8, padding: '8px 12px', flexWrap: 'wrap' }}>
+        <span style={{ fontFamily: MONO, fontSize: 9.5, fontWeight: 700, letterSpacing: '.08em', color: '#9FB6CE', background: '#15191E', border: '1px solid #26303B', borderRadius: 4, padding: '2px 6px' }}>{a.kind === 'practice' ? 'PRACTICE' : 'TEAM EVENT'}</span>
+        <span style={{ fontWeight: 700, fontSize: 14 }}>{a.name}</span>
+        <span style={{ fontFamily: MONO, fontSize: 11, color: C.muted, width: '100%' }}>{a.time}{a.endTime ? '–' + a.endTime : ''}{a.location ? ' · ' + a.location : ''}</span>
+      </div>
+    )
+  }
   if (it.type === 'game') {
     const g = it.game
     return (
