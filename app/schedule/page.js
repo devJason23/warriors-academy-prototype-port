@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import DATA from '../../components/schedule/schedule-data.json'
 
 /* ============================ tokens ============================ */
@@ -18,9 +18,11 @@ const AGE_HUE = { '10U': 190, '12U': 250, '14U': 300, '16U': 32, '18U': 355 }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const MON3 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
 const WD3 = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
-const CAL_MONTHS = [ // Oct 2026 → Mar 2027
-  [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3],
+const CAL_MONTHS = [ // Sep 2026 → Mar 2027
+  [2026, 9], [2026, 10], [2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3],
 ]
+const HOME_VENUE = 'Ozark Middle School' // footer line; per-game venues come from the sheet
+const NAV_OFFSET = 96 // sticky site nav (72px) + breathing room, for jump-to-today
 
 function teamById(id) { return DATA.teams.find((t) => t.id === id) }
 function teamColor(t) {
@@ -123,15 +125,17 @@ function eventPillKind(e) {
 }
 
 /* ============================ page ============================ */
-// `embed` mode: used by the /tryout landing page — hides the coach-view
-// button and the site footer line (closed ad funnel: no "Academy" text there).
+// `embed` mode: used by the /tryout landing page — hides the site footer line
+// (closed ad funnel: no "Academy" text there) and skips jump-to-today.
 export function ScheduleExplorer({ embed = false }) {
   const [view, setView] = useState('schedule') // schedule | calendar
   const [filter, setFilter] = useState('ALL')   // 'ALL' or team id
-  const [coach, setCoach] = useState(false)
   const [selDay, setSelDay] = useState(null)     // ISO
   const [today, setToday] = useState(null)
   const [data, setData] = useState(DATA)         // live sheet data, falls back to committed snapshot
+  const [ready, setReady] = useState(false)      // live fetch settled (success, failure or timeout)
+  const rootRef = useRef(null)
+  const jumpedRef = useRef(false)
 
   useEffect(() => {
     setToday(todayISO())
@@ -140,11 +144,43 @@ export function ScheduleExplorer({ embed = false }) {
     l.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap'
     document.head.appendChild(l)
     // live sync from the Google Sheet; keep the committed snapshot on any failure
-    fetch('https://warriors-schedule-api.vercel.app/api/schedule')
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 5000)
+    fetch('https://warriors-schedule-api.vercel.app/api/schedule', { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('bad status'))))
       .then((d) => { if (d && Array.isArray(d.games)) setData(d) })
       .catch(() => {})
+      .finally(() => { clearTimeout(timer); setReady(true) })
+    return () => { clearTimeout(timer); ctrl.abort() }
   }, [])
+
+  // Jump to today's place in the schedule. Runs once the live data has settled,
+  // only on the standalone page (not the /tryout embed), and only if the visitor
+  // hasn't already scrolled.
+  function jumpToToday() {
+    const el = rootRef.current && rootRef.current.querySelector('[data-today-anchor]')
+    if (!el) return
+    const y = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET
+    window.scrollTo({ top: Math.max(0, y), behavior: 'auto' })
+  }
+  useEffect(() => {
+    if (embed || !ready || !today || jumpedRef.current) return
+    jumpedRef.current = true
+    if (window.scrollY > 40) return
+    requestAnimationFrame(jumpToToday)
+  }, [embed, ready, today])
+  // switching Schedule ⇄ Calendar also lands on today (after the new view renders)
+  const viewJumpRef = useRef(false)
+  function switchView(v) {
+    if (v === view) return
+    viewJumpRef.current = !embed
+    setView(v)
+  }
+  useEffect(() => {
+    if (!viewJumpRef.current) return
+    viewJumpRef.current = false
+    jumpToToday()
+  }, [view])
 
   const teams = DATA.teams
 
@@ -208,7 +244,7 @@ export function ScheduleExplorer({ embed = false }) {
   const activeTeamLabel = filter === 'ALL' ? null : (teamById(filter)?.label || filter)
 
   return (
-    <div style={{ background: C.bg, color: C.text, fontFamily: SANS, minHeight: '70vh', backgroundImage: 'radial-gradient(120% 60% at 50% -10%, #101514 0%, #0B0C0C 60%)' }}>
+    <div ref={rootRef} style={{ background: C.bg, color: C.text, fontFamily: SANS, minHeight: '70vh', backgroundImage: 'radial-gradient(120% 60% at 50% -10%, #101514 0%, #0B0C0C 60%)' }}>
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '28px 16px 80px' }}>
 
         {/* 3.1 HEADER */}
@@ -218,15 +254,10 @@ export function ScheduleExplorer({ embed = false }) {
               MASTER<br />SCHEDULE · {DATA.season}
             </div>
           </div>
-          {!embed && (
-            <button onClick={() => setCoach((v) => !v)} style={{ fontFamily: MONO, fontSize: 11, textTransform: 'uppercase', letterSpacing: '.1em', padding: '8px 12px', borderRadius: 8, border: `1px solid ${coach ? C.amberBorder : '#202222'}`, background: coach ? C.amberBg : C.s1, color: coach ? C.amber : C.muted, cursor: 'pointer' }}>
-              {coach ? '✕ Coach view' : '🔒 Coach view'}
-            </button>
-          )}
         </div>
 
         {/* 3.2 SUMMARY STRIP */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1, background: C.hair, borderRadius: 14, overflow: 'hidden', marginBottom: 16 }}>
+        <div className="sch-grid" style={{ '--cols': 3, gap: 1, background: C.hair, borderRadius: 14, overflow: 'hidden', marginBottom: 16 }}>
           {summary.map(([n, l], i) => (
             <div key={i} style={{ background: '#111313', padding: '16px 12px', textAlign: 'center' }}>
               <div style={{ fontWeight: 800, fontSize: 'clamp(18px,5.4vw,23px)', lineHeight: 1 }}>{n}</div>
@@ -235,23 +266,15 @@ export function ScheduleExplorer({ embed = false }) {
           ))}
         </div>
 
-        {/* 3.3 COACH BANNER */}
-        {coach && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: C.amberBg, border: `1px solid ${C.amberBorder}`, color: C.amber, borderRadius: 10, padding: '10px 14px', fontSize: 13, marginBottom: 16 }}>
-            <span style={{ width: 7, height: 7, borderRadius: '50%', background: C.amber, boxShadow: '0 0 0 0 rgba(228,195,106,.6)', animation: 'schPulse 2s infinite' }} />
-            Coach view — internal planning notes are visible. Not shown to families.
-          </div>
-        )}
-
         {/* 3.4 UP NEXT */}
         {upNext && (
           <UpNext entry={upNext} today={today} filter={filter} />
         )}
 
         {/* 3.5 VIEW TOGGLE + TEAM CHIPS */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, margin: '20px 0 12px' }}>
+        <div className="sch-grid" style={{ '--cols': 2, gap: 8, margin: '20px 0 12px' }}>
           {['schedule', 'calendar'].map((v) => (
-            <button key={v} onClick={() => setView(v)} style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.08em', padding: '11px 0', borderRadius: 9, cursor: 'pointer', background: view === v ? C.green : '#111313', color: view === v ? '#03150C' : '#8A8A86', border: view === v ? 'none' : '1px solid #202222' }}>{v}</button>
+            <button key={v} onClick={() => switchView(v)} style={{ fontFamily: MONO, fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '.08em', padding: '11px 0', borderRadius: 9, cursor: 'pointer', background: view === v ? C.green : '#111313', color: view === v ? '#03150C' : '#8A8A86', border: view === v ? 'none' : '1px solid #202222' }}>{v}</button>
           ))}
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
@@ -263,35 +286,25 @@ export function ScheduleExplorer({ embed = false }) {
 
         {/* 3.7 / 3.8 CONTENT */}
         {view === 'schedule'
-          ? <ScheduleView data={data} groups={groups} filter={filter} coach={coach} activeTeamLabel={activeTeamLabel} />
-          : <CalendarView data={data} filter={filter} coach={coach} selDay={selDay} setSelDay={setSelDay} />}
-
-        {/* 3.9 LEAGUE PLAY NOTE — 10U–14U also play Fieldhouse league (not yet on this schedule) */}
-        {(filter === 'ALL' || ['10U', '12U', '14U'].includes(teamById(filter)?.age)) && (
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, background: '#0F1613', border: `1px solid #1F3A2C`, borderRadius: 10, padding: '11px 14px', marginTop: 24 }}>
-            <span style={{ fontFamily: MONO, fontSize: 11, color: C.greenHi, flex: 'none', paddingTop: 1 }}>＋</span>
-            <div style={{ fontSize: 13, lineHeight: 1.55, color: C.muted2 }}>
-              <span style={{ color: C.text, fontWeight: 700 }}>League play:</span> our younger teams
-              (through 14U) also compete in league play at the Fieldhouse in Springfield —
-              <span style={{ color: C.greenHi, fontWeight: 700 }}> 16+ additional games</span> not
-              yet on this schedule. Dates will be added as the league releases them.
-            </div>
-          </div>
-        )}
+          ? <ScheduleView groups={groups} filter={filter} today={today} />
+          : <CalendarView data={data} filter={filter} today={today} selDay={selDay} setSelDay={setSelDay} />}
 
         {/* 3.10 FOOTER */}
         {!embed ? (
           <div style={{ fontFamily: MONO, fontSize: 10.5, color: C.muted, textAlign: 'center', marginTop: 48, lineHeight: 1.7, letterSpacing: '.08em' }}>
             WARRIORS ACADEMY · SPRINGFIELD, MO<br />
-            <span style={{ color: C.faint }}>Home games at {DATA.home} · Schedule subject to change</span>
+            <span style={{ color: C.faint }}>Home games at {HOME_VENUE} · Schedule subject to change</span>
           </div>
         ) : (
           <div style={{ fontFamily: MONO, fontSize: 10.5, color: C.faint, textAlign: 'center', marginTop: 32, letterSpacing: '.08em' }}>
-            Home games at {DATA.home} · Schedule subject to change
+            Home games at {HOME_VENUE} · Schedule subject to change
           </div>
         )}
       </div>
-      <style>{`@keyframes schPulse{0%{box-shadow:0 0 0 0 rgba(228,195,106,.5)}70%{box-shadow:0 0 0 7px rgba(228,195,106,0)}100%{box-shadow:0 0 0 0 rgba(228,195,106,0)}}`}</style>
+      {/* Column counts live in a class (fed by --cols), not an inline
+          grid-template-columns, so the site-wide mobile rule in globals.css that
+          collapses inline grids to one column doesn't break the calendar. */}
+      <style>{`.sch-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}`}</style>
     </div>
   )
 }
@@ -374,23 +387,16 @@ function UpNext({ entry, today, filter }) {
 }
 
 /* ============================ schedule view ============================ */
-function ScheduleView({ data, groups, filter, coach, activeTeamLabel }) {
+function ScheduleView({ groups, filter, today }) {
   if (!groups.length) {
     return <div style={{ textAlign: 'center', padding: '60px 0', color: C.muted }}>No games scheduled for this team yet.<br /><span style={{ color: C.green }}>Coming soon.</span></div>
   }
-  // coach notes on All Teams only
-  const notesByMonth = {}
-  if (coach && filter === 'ALL') {
-    for (const n of data.coachNotes) {
-      const p = parts(n.date); const key = `${p.y}-${String(p.m).padStart(2, '0')}`
-      ;(notesByMonth[key] ||= []).push(n)
-    }
-  }
+  // the first entry dated today or later is where the page jumps to on load
+  const anchor = today ? groups.flatMap((g) => g.list).find((e) => e.date >= today) : null
   return (
     <div>
       {groups.map((g) => {
-        const notes = notesByMonth[g.key] || []
-        const total = g.list.length + notes.length
+        const total = g.list.length
         return (
           <div key={g.key} style={{ marginBottom: 28 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
@@ -399,13 +405,7 @@ function ScheduleView({ data, groups, filter, coach, activeTeamLabel }) {
               <div style={{ fontFamily: MONO, fontSize: 10, color: C.faint }}>{total} event{total !== 1 ? 's' : ''}</div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {g.list.map((e, i) => <EntryCard key={i} entry={e} filter={filter} />)}
-              {notes.map((n, i) => (
-                <div key={'n' + i} style={{ display: 'flex', gap: 12, border: `1px dashed ${C.amberBorder}`, borderRadius: 10, padding: '12px 14px', color: C.amber, fontSize: 13 }}>
-                  <span style={{ fontFamily: MONO, fontSize: 10, opacity: 0.8 }}>{fmtMonD(n.date)}</span>
-                  <span><em style={{ opacity: 0.7 }}>Coach note</em> — {n.text}</span>
-                </div>
-              ))}
+              {g.list.map((e, i) => <EntryCard key={i} entry={e} filter={filter} isAnchor={e === anchor} />)}
             </div>
           </div>
         )
@@ -414,7 +414,7 @@ function ScheduleView({ data, groups, filter, coach, activeTeamLabel }) {
   )
 }
 
-function EntryCard({ entry, filter }) {
+function EntryCard({ entry, filter, isAnchor }) {
   const isGame = entry.kind === 'game'
   let accent, tint, pillKind, badges, title, meta, dateISO, venue, showDir
   if (isGame) {
@@ -440,7 +440,7 @@ function EntryCard({ entry, filter }) {
     showDir = realVenue(venue)
   }
   return (
-    <div style={{ display: 'flex', gap: 12, background: tint, border: `1px solid ${C.cardBorder}`, borderLeft: `4px solid ${accent}`, borderRadius: 10, padding: '12px 14px', minWidth: 0 }}>
+    <div data-today-anchor={isAnchor ? '' : undefined} style={{ display: 'flex', gap: 12, background: tint, border: `1px solid ${C.cardBorder}`, borderLeft: `4px solid ${accent}`, borderRadius: 10, padding: '12px 14px', minWidth: 0 }}>
       <div style={{ width: 50, textAlign: 'center', flex: 'none' }}>
         <div style={{ fontFamily: MONO, fontSize: 10, color: C.muted }}>{monShort(dateISO)}</div>
         <div style={{ fontWeight: 800, fontSize: 25, lineHeight: 1.05 }}>{dayNum(dateISO)}</div>
@@ -464,7 +464,7 @@ function EntryCard({ entry, filter }) {
 }
 
 /* ============================ calendar view ============================ */
-function CalendarView({ data, filter, coach, selDay, setSelDay }) {
+function CalendarView({ data, filter, today, selDay, setSelDay }) {
   // map ISO day -> list of {type, color, entry}
   const dayMap = useMemo(() => {
     const m = {}
@@ -480,14 +480,14 @@ function CalendarView({ data, filter, coach, selDay, setSelDay }) {
       const dates = new Set(inc.flatMap((et) => et.dates))
       for (const iso of dates) add(iso, { type: e.kind === 'postseason' ? 'post' : 'tourn', color: col, event: e })
     }
-    if (coach && filter === 'ALL') for (const n of data.coachNotes) add(n.date, { type: 'note', color: C.amber, note: n })
     return m
-  }, [filter, coach, data])
+  }, [filter, data])
 
+  const cur = today ? parts(today) : null
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {CAL_MONTHS.map(([y, mo]) => (
-        <CalMonth key={`${y}-${mo}`} y={y} mo={mo} dayMap={dayMap} selDay={selDay} setSelDay={setSelDay} filter={filter} />
+        <CalMonth key={`${y}-${mo}`} y={y} mo={mo} dayMap={dayMap} selDay={selDay} setSelDay={setSelDay} filter={filter} isCurrent={!!cur && cur.y === y && cur.m === mo} />
       ))}
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'center', fontFamily: MONO, fontSize: 10.5, color: C.muted, marginTop: 4 }}>
         <span><span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: C.green, marginRight: 6 }} />Game</span>
@@ -498,7 +498,7 @@ function CalendarView({ data, filter, coach, selDay, setSelDay }) {
   )
 }
 
-function CalMonth({ y, mo, dayMap, selDay, setSelDay, filter }) {
+function CalMonth({ y, mo, dayMap, selDay, setSelDay, filter, isCurrent }) {
   const first = new Date(y, mo - 1, 1).getDay()
   const days = new Date(y, mo, 0).getDate()
   const cells = []
@@ -507,9 +507,9 @@ function CalMonth({ y, mo, dayMap, selDay, setSelDay, filter }) {
   const iso = (d) => `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`
   const detail = selDay && parts(selDay).y === y && parts(selDay).m === mo ? dayMap[selDay] : null
   return (
-    <div style={{ background: C.s1, border: `1px solid ${C.cardBorder}`, borderRadius: 14, padding: 14 }}>
+    <div data-today-anchor={isCurrent ? '' : undefined} style={{ background: C.s1, border: `1px solid ${C.cardBorder}`, borderRadius: 14, padding: 14 }}>
       <div style={{ fontFamily: MONO, fontSize: 11, textTransform: 'uppercase', letterSpacing: '.14em', color: C.muted2, marginBottom: 10 }}>{MONTHS[mo - 1]} {y}</div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4 }}>
+      <div className="sch-grid" style={{ '--cols': 7, gap: 4 }}>
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((w, i) => <div key={i} style={{ textAlign: 'center', fontFamily: MONO, fontSize: 9.5, color: C.faint }}>{w}</div>)}
         {cells.map((d, i) => {
           if (!d) return <div key={i} />
@@ -543,9 +543,6 @@ function CalMonth({ y, mo, dayMap, selDay, setSelDay, filter }) {
 }
 
 function DayDetailRow({ it, filter }) {
-  if (it.type === 'note') {
-    return <div style={{ border: `1px dashed ${C.amberBorder}`, borderRadius: 8, padding: '8px 12px', color: C.amber, fontSize: 12.5 }}><em style={{ opacity: 0.7 }}>Coach note</em> — {it.note.text}</div>
-  }
   if (it.type === 'game') {
     const g = it.game
     return (

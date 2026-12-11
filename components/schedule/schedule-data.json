@@ -54,7 +54,7 @@
  ],
  "games": [
   {
-   "id": "g20",
+   "id": "g2",
    "date": "2026-09-18",
    "time": "6:00 PM",
    "timeTBD": false,
@@ -65,20 +65,9 @@
    "tentative": false
   },
   {
-   "id": "g21",
+   "id": "g3",
    "date": "2026-09-18",
    "time": "7:00 PM",
-   "timeTBD": false,
-   "team": "12U-B",
-   "opponent": "Bradleyville Jr High",
-   "homeAway": "away",
-   "location": "Bradleyville",
-   "tentative": false
-  },
-  {
-   "id": "g22",
-   "date": "2026-09-18",
-   "time": "7:30 PM",
    "timeTBD": false,
    "team": "14U-B",
    "opponent": "Bradleyville Jr High",
@@ -87,40 +76,84 @@
    "tentative": false
   },
   {
-   "id": "g43",
-   "date": "2026-10-09",
-   "time": "6:00 PM",
-   "timeTBD": false,
-   "team": "12U-G",
-   "opponent": "Bradleyville Jr.High",
-   "homeAway": "home",
-   "location": "Springfield, MO",
-   "tentative": false
-  },
-  {
-   "id": "g44",
-   "date": "2026-10-09",
-   "time": "7:00 PM",
-   "timeTBD": false,
-   "team": "12U-B",
-   "opponent": "Bradleyville Jr. High",
-   "homeAway": "home",
-   "location": "Springfield, MO",
-   "tentative": false
-  },
-  {
-   "id": "g45",
-   "date": "2026-10-10",
+   "id": "g4",
+   "date": "2026-09-18",
    "time": "7:30 PM",
    "timeTBD": false,
-   "team": "14U-B",
-   "opponent": "Bradleyville Jr. High",
-   "homeAway": "home",
-   "location": "Springfield, MO",
+   "team": "12U-B",
+   "opponent": "Bradleyville Jr High",
+   "homeAway": "away",
+   "location": "Bradleyville",
    "tentative": false
   },
   {
-   "id": "g51",
+   "id": "g5",
+   "date": "2026-10-03",
+   "time": "",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "Sue (Rogersville)",
+   "homeAway": "away",
+   "location": "Midwest Battle of the Rims",
+   "tentative": false
+  },
+  {
+   "id": "g6",
+   "date": "2026-10-03",
+   "time": "",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "Mo Elite",
+   "homeAway": "away",
+   "location": "Midwest Battle of the Rims",
+   "tentative": false
+  },
+  {
+   "id": "g7",
+   "date": "2026-10-03",
+   "time": "",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "Explosion (Stockton)",
+   "homeAway": "away",
+   "location": "Midwest Battle of the Rims",
+   "tentative": false
+  },
+  {
+   "id": "g8",
+   "date": "2026-10-03",
+   "time": "",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "Starters (Glendale)",
+   "homeAway": "away",
+   "location": "Midwest Battle of the Rims",
+   "tentative": false
+  },
+  {
+   "id": "g9",
+   "date": "2026-10-03",
+   "time": "",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "Osage Indians",
+   "homeAway": "away",
+   "location": "Midwest Battle of the Rims",
+   "tentative": false
+  },
+  {
+   "id": "g10",
+   "date": "2026-10-03",
+   "time": "",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "Ion",
+   "homeAway": "away",
+   "location": "Midwest Battle of the Rims",
+   "tentative": false
+  },
+  {
+   "id": "g14",
    "date": "2026-10-16",
    "time": "6:00 PM",
    "timeTBD": false,
@@ -131,84 +164,128 @@
    "tentative": false
   },
   {
-   "id": "g68",
-   "date": "2026-10-24",
-   "time": "",
-   "timeTBD": false,
-   "team": "10U-B",
-   "opponent": "NWA",
-   "homeAway": "away",
-   "location": "Arkansas",
-   "tentative": false
-  },
-  {
-   "id": "g69",
-   "date": "2026-10-24",
-   "time": "",
+   "id": "g15",
+   "date": "2026-10-20",
+   "time": "5:30 PM",
    "timeTBD": false,
    "team": "12U-B",
-   "opponent": "NWA",
+   "opponent": "Risen Athletics Grey",
    "homeAway": "away",
-   "location": "Arkansas",
+   "location": "The Fieldhouse",
    "tentative": false
   },
   {
-   "id": "g70",
-   "date": "2026-10-24",
-   "time": "",
+   "id": "g16",
+   "date": "2026-10-20",
+   "time": "6:15 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "GDA Purple",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g17",
+   "date": "2026-10-23",
+   "time": "8:30 PM",
    "timeTBD": false,
    "team": "14U-B",
-   "opponent": "NWA",
+   "opponent": "Lions Elite",
    "homeAway": "away",
-   "location": "Arkansas",
+   "location": "The Fieldhouse",
    "tentative": false
   },
   {
-   "id": "g71",
+   "id": "g19",
    "date": "2026-10-24",
-   "time": "",
+   "time": "10:00 AM",
    "timeTBD": false,
-   "team": "16U-B",
-   "opponent": "NWA",
+   "team": "10U-B",
+   "opponent": "NWA 10UB",
    "homeAway": "away",
    "location": "Arkansas",
    "tentative": false
   },
   {
-   "id": "g72",
+   "id": "g24",
    "date": "2026-10-24",
-   "time": "",
-   "timeTBD": false,
-   "team": "18U-B",
-   "opponent": "NWA",
-   "homeAway": "away",
-   "location": "Arkansas",
-   "tentative": false
-  },
-  {
-   "id": "g73",
-   "date": "2026-10-24",
-   "time": "",
+   "time": "11:00 AM",
    "timeTBD": false,
    "team": "12U-G",
-   "opponent": "NWA",
+   "opponent": "NWA 10UG",
    "homeAway": "away",
    "location": "Arkansas",
    "tentative": false
   },
   {
-   "id": "g74",
+   "id": "g20",
    "date": "2026-10-24",
-   "time": "",
+   "time": "12:00 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "NWA 12UB",
+   "homeAway": "away",
+   "location": "Arkansas",
+   "tentative": false
+  },
+  {
+   "id": "g21",
+   "date": "2026-10-24",
+   "time": "1:00 PM",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "NWA 14UB",
+   "homeAway": "away",
+   "location": "Arkansas",
+   "tentative": false
+  },
+  {
+   "id": "g22",
+   "date": "2026-10-24",
+   "time": "2:00 PM",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "NWA 16UB",
+   "homeAway": "away",
+   "location": "Arkansas",
+   "tentative": false
+  },
+  {
+   "id": "g25",
+   "date": "2026-10-24",
+   "time": "3:00 PM",
    "timeTBD": false,
    "team": "16U-G",
-   "opponent": "NWA 16U",
+   "opponent": "NWA 16UG",
    "homeAway": "away",
    "location": "Arkansas",
    "tentative": false
   },
   {
-   "id": "g61",
+   "id": "g23",
+   "date": "2026-10-24",
+   "time": "4:00 PM",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "NWA 18UB",
+   "homeAway": "away",
+   "location": "Arkansas",
+   "tentative": false
+  },
+  {
+   "id": "g26",
+   "date": "2026-10-26",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "MBA",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g27",
    "date": "2026-10-26",
    "time": "5:00 PM",
    "timeTBD": false,
@@ -219,7 +296,7 @@
    "tentative": false
   },
   {
-   "id": "g62",
+   "id": "g28",
    "date": "2026-10-26",
    "time": "6:00 PM",
    "timeTBD": false,
@@ -230,7 +307,62 @@
    "tentative": false
   },
   {
-   "id": "g102",
+   "id": "g29",
+   "date": "2026-10-27",
+   "time": "6:15 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Mo Flight Maxey White",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g30",
+   "date": "2026-10-31",
+   "time": "8:45 AM",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "Lions Elite",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g31",
+   "date": "2026-10-31",
+   "time": "9:30 AM",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "MBA",
+   "homeAway": "tbd",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g33",
+   "date": "2026-11-01",
+   "time": "3:00 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Catholic White",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g54",
+   "date": "2026-11-10",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Cherokee White",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g55",
    "date": "2026-11-12",
    "time": "6:00 PM",
    "timeTBD": false,
@@ -241,31 +373,185 @@
    "tentative": false
   },
   {
-   "id": "g110",
-   "date": "2026-11-20",
-   "time": "6:00 PM",
+   "id": "g56",
+   "date": "2026-11-13",
+   "time": "5:30 PM",
    "timeTBD": false,
-   "team": "16U-G",
-   "opponent": "Bradleyville Varsity",
+   "team": "14U-B",
+   "opponent": "Rush JH Blue",
    "homeAway": "away",
-   "location": "Bradleyville",
+   "location": "The Fieldhouse",
    "tentative": false
   },
   {
-   "id": "g111",
-   "date": "2026-11-21",
-   "time": "",
+   "id": "g57",
+   "date": "2026-11-15",
+   "time": "3:00 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Risen Athletics Grey",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g58",
+   "date": "2026-11-15",
+   "time": "3:45 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Mo Flight Merklin",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g59",
+   "date": "2026-11-16",
+   "time": "7:45 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "Kings 4th Gray",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g60",
+   "date": "2026-11-16",
+   "time": "8:30 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "Mo Flight Blue",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g61",
+   "date": "2026-11-17",
+   "time": "5:30 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Rolla Jr High",
+   "homeAway": "away",
+   "location": "1303 Nagogami rd; Rolla",
+   "tentative": false
+  },
+  {
+   "id": "g62",
+   "date": "2026-11-17",
+   "time": "6:30 PM",
    "timeTBD": false,
    "team": "16U-B",
-   "opponent": "Walnut Grove JV (2 quarters)",
+   "opponent": "Rolla JV",
+   "homeAway": "away",
+   "location": "1303 Nagogami rd; Rolla",
+   "tentative": false
+  },
+  {
+   "id": "g63",
+   "date": "2026-11-17",
+   "time": "7:30 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "Rolla Varsity",
+   "homeAway": "away",
+   "location": "1303 Nagogami rd; Rolla",
+   "tentative": false
+  },
+  {
+   "id": "g65",
+   "date": "2026-11-17",
+   "time": "7:45 PM",
+   "timeTBD": false,
+   "team": "12U-G",
+   "opponent": "Mo Flight Black",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g64",
+   "date": "2026-11-17",
+   "time": "8:30 PM",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "Rolla Varsity",
+   "homeAway": "away",
+   "location": "1303 Nagogami rd; Rolla",
+   "tentative": false
+  },
+  {
+   "id": "g66",
+   "date": "2026-11-19",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "JH Girls",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g69",
+   "date": "2026-11-20",
+   "time": "6:30 AM",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "Lutie JV",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g67",
+   "date": "2026-11-20",
+   "time": "5:30 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "Lutie JV",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g68",
+   "date": "2026-11-20",
+   "time": "7:30 PM",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "Lutie Varsity",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g70",
+   "date": "2026-11-20",
+   "time": "8:30 PM",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "Rush JH Black",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g72",
+   "date": "2026-11-21",
+   "time": "4:00 PM",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "Walnut Grove JV",
    "homeAway": "away",
    "location": "Walnut Grove High",
    "tentative": false
   },
   {
-   "id": "g112",
+   "id": "g73",
    "date": "2026-11-21",
-   "time": "",
+   "time": "5:00 PM",
    "timeTBD": false,
    "team": "18U-B",
    "opponent": "Walnut Grove Varsity",
@@ -274,7 +560,84 @@
    "tentative": false
   },
   {
-   "id": "g127",
+   "id": "g74",
+   "date": "2026-11-23",
+   "time": "6:00 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Mid mo Mustangs",
+   "homeAway": "away",
+   "location": "147 E Jackson Norwood, Mo 65717",
+   "tentative": false
+  },
+  {
+   "id": "g75",
+   "date": "2026-11-23",
+   "time": "6:00 PM",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "Mid mo Mustangs",
+   "homeAway": "away",
+   "location": "147 E Jackson Norwood, Mo 65717",
+   "tentative": false
+  },
+  {
+   "id": "g77",
+   "date": "2026-11-30",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "Tarheels",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g78",
+   "date": "2026-11-30",
+   "time": "7:00 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "Storm 4G",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g81",
+   "date": "2026-12-01",
+   "time": "5:30 PM",
+   "timeTBD": false,
+   "team": "12U-G",
+   "opponent": "MO Grizzlies",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g82",
+   "date": "2026-12-03",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "12U-G",
+   "opponent": "DC Queens White",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g84",
+   "date": "2026-12-03",
+   "time": "7:45 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "Rush JH Girls",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g85",
    "date": "2026-12-04",
    "time": "",
    "timeTBD": false,
@@ -285,7 +648,29 @@
    "tentative": false
   },
   {
-   "id": "g130",
+   "id": "g88",
+   "date": "2026-12-06",
+   "time": "3:45 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "Hot Shots",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g89",
+   "date": "2026-12-07",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "12U-G",
+   "opponent": "Clever Lady Jays",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g91",
    "date": "2026-12-07",
    "time": "5:30 PM",
    "timeTBD": false,
@@ -296,7 +681,7 @@
    "tentative": false
   },
   {
-   "id": "g131",
+   "id": "g92",
    "date": "2026-12-07",
    "time": "7:00 PM",
    "timeTBD": false,
@@ -307,9 +692,31 @@
    "tentative": false
   },
   {
-   "id": "g152",
+   "id": "g93",
+   "date": "2026-12-08",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "MO Grizzlies",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g90",
+   "date": "2026-12-08",
+   "time": "6:15 PM",
+   "timeTBD": false,
+   "team": "12U-G",
+   "opponent": "MO Grizzlies",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g109",
    "date": "2026-12-15",
-   "time": "",
+   "time": "6:00 PM",
    "timeTBD": false,
    "team": "16U-B",
    "opponent": "Chadwick JV",
@@ -318,9 +725,9 @@
    "tentative": false
   },
   {
-   "id": "g153",
+   "id": "g110",
    "date": "2026-12-15",
-   "time": "",
+   "time": "7:15 PM",
    "timeTBD": false,
    "team": "18U-B",
    "opponent": "Chadwick Varsity",
@@ -329,20 +736,42 @@
    "tentative": false
   },
   {
-   "id": "g155",
-   "date": "2026-12-18",
-   "time": "",
+   "id": "g111",
+   "date": "2026-12-15",
+   "time": "7:45 PM",
    "timeTBD": false,
-   "team": "18U-B",
-   "opponent": "Halfway Varsity",
+   "team": "12U-G",
+   "opponent": "MO Grizzlies",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g114",
+   "date": "2026-12-17",
+   "time": "6:15 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "TL3",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g116",
+   "date": "2026-12-18",
+   "time": "5:30 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "Halfway Girls Varsity",
    "homeAway": "away",
    "location": "2150 State hwy 32",
    "tentative": false
   },
   {
-   "id": "g156",
+   "id": "g118",
    "date": "2026-12-18",
-   "time": "",
+   "time": "6:30 PM",
    "timeTBD": false,
    "team": "16U-B",
    "opponent": "Halfway JV",
@@ -351,7 +780,51 @@
    "tentative": false
   },
   {
-   "id": "g159",
+   "id": "g117",
+   "date": "2026-12-18",
+   "time": "7:30 PM",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "Halfway Varsity",
+   "homeAway": "away",
+   "location": "2150 State hwy 32",
+   "tentative": false
+  },
+  {
+   "id": "g115",
+   "date": "2026-12-18",
+   "time": "7:45 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "Tarheels",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g122",
+   "date": "2026-12-20",
+   "time": "3:00 PM",
+   "timeTBD": false,
+   "team": "10U-B",
+   "opponent": "Risen Athletics Gold",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g121",
+   "date": "2026-12-20",
+   "time": "3:45 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Catholic White",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g123",
    "date": "2026-12-21",
    "time": "6:00 PM",
    "timeTBD": false,
@@ -362,7 +835,7 @@
    "tentative": false
   },
   {
-   "id": "g160",
+   "id": "g124",
    "date": "2026-12-21",
    "time": "7:00 PM",
    "timeTBD": false,
@@ -373,97 +846,185 @@
    "tentative": false
   },
   {
-   "id": "g167",
-   "date": "2026-12-28",
-   "time": "6:00 PM",
+   "id": "g128",
+   "date": "2026-12-22",
+   "time": "7:45 AM",
    "timeTBD": false,
-   "team": "16U-B",
-   "opponent": "Revelation Lions 16UB",
-   "homeAway": "home",
-   "location": "Springfield, MO",
+   "team": "12U-G",
+   "opponent": "Strafford Lady Indians",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
    "tentative": false
   },
   {
-   "id": "g168",
-   "date": "2026-12-28",
+   "id": "g125",
+   "date": "2026-12-22",
+   "time": "4:45 PM",
+   "timeTBD": false,
+   "team": "12U-G",
+   "opponent": "Nixa Miller-Dustin",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g126",
+   "date": "2026-12-22",
+   "time": "5:30 PM",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "Rush JH Boys-Black",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
+   "tentative": false
+  },
+  {
+   "id": "g127",
+   "date": "2026-12-22",
    "time": "7:00 PM",
    "timeTBD": false,
-   "team": "18U-B",
-   "opponent": "Revelation Lions 18UB",
-   "homeAway": "home",
-   "location": "Springfield, MO",
+   "team": "14U-B",
+   "opponent": "HDE",
+   "homeAway": "away",
+   "location": "The Fieldhouse",
    "tentative": false
   },
   {
-   "id": "g176",
+   "id": "g143",
    "date": "2027-01-05",
    "time": "5:30 PM",
    "timeTBD": false,
    "team": "16U-B",
    "opponent": "Reed Springs",
    "homeAway": "away",
-   "location": "Reed Springs",
+   "location": "20277 MO-413 Main Gym",
    "tentative": false
   },
   {
-   "id": "g177",
+   "id": "g144",
    "date": "2027-01-05",
    "time": "7:30 PM",
    "timeTBD": false,
    "team": "18U-B",
    "opponent": "Reed Springs",
    "homeAway": "away",
-   "location": "Reed Springs",
+   "location": "20277 MO-413 Main Gym",
    "tentative": false
   },
   {
-   "id": "g180",
-   "date": "2027-01-08",
-   "time": "5:00 PM",
+   "id": "g145",
+   "date": "2027-01-07",
+   "time": "5:30 PM",
    "timeTBD": false,
-   "team": "12U-B",
-   "opponent": "Crane 7th",
-   "homeAway": "home",
-   "location": "Springfield, MO",
+   "team": "16U-G",
+   "opponent": "Lutie JV Girls",
+   "homeAway": "away",
+   "location": "Lutie High",
    "tentative": false
   },
   {
-   "id": "g181",
-   "date": "2027-01-08",
-   "time": "6:00 PM",
-   "timeTBD": false,
-   "team": "14U-B",
-   "opponent": "Crane 8th",
-   "homeAway": "home",
-   "location": "Springfield, MO",
-   "tentative": false
-  },
-  {
-   "id": "g182",
-   "date": "2027-01-08",
-   "time": "7:00 PM",
+   "id": "g146",
+   "date": "2027-01-07",
+   "time": "6:30 PM",
    "timeTBD": false,
    "team": "16U-B",
-   "opponent": "GDA",
-   "homeAway": "home",
-   "location": "Springfield, MO",
-   "tentative": true
+   "opponent": "Lutie JV Boys",
+   "homeAway": "away",
+   "location": "Lutie High",
+   "tentative": false
   },
   {
-   "id": "g183",
-   "date": "2027-01-08",
-   "time": "8:00 PM",
+   "id": "g147",
+   "date": "2027-01-07",
+   "time": "7:30 PM",
    "timeTBD": false,
    "team": "18U-B",
-   "opponent": "GDA",
-   "homeAway": "home",
-   "location": "Springfield, MO",
-   "tentative": true
+   "opponent": "Lutie Boys Varsity",
+   "homeAway": "away",
+   "location": "Lutie High",
+   "tentative": false
   },
   {
-   "id": "g194",
+   "id": "g148",
+   "date": "2027-01-08",
+   "time": "5:30 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "14UG Spartans",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g149",
+   "date": "2027-01-08",
+   "time": "6:30 PM",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "14UB Spartans",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g150",
+   "date": "2027-01-08",
+   "time": "7:30 PM",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "16UB Spartans",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g151",
+   "date": "2027-01-14",
+   "time": "",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Crane JR High",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g152",
+   "date": "2027-01-14",
+   "time": "",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "Crane JR High",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g153",
    "date": "2027-01-18",
    "time": "5:30 PM",
+   "timeTBD": false,
+   "team": "12U-B",
+   "opponent": "Rolla Jr high",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g154",
+   "date": "2027-01-18",
+   "time": "6:30 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "Rolla Varsity girls",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g155",
+   "date": "2027-01-18",
+   "time": "7:30 PM",
    "timeTBD": false,
    "team": "16U-B",
    "opponent": "Rolla JV",
@@ -472,9 +1033,9 @@
    "tentative": false
   },
   {
-   "id": "g195",
+   "id": "g156",
    "date": "2027-01-18",
-   "time": "7:00 PM",
+   "time": "8:30 PM",
    "timeTBD": false,
    "team": "18U-B",
    "opponent": "Rolla Varsity",
@@ -483,84 +1044,62 @@
    "tentative": false
   },
   {
-   "id": "g201",
-   "date": "2027-01-22",
-   "time": "",
-   "timeTBD": false,
-   "team": "16U-B",
-   "opponent": "Bradleyville JV",
-   "homeAway": "away",
-   "location": "Bradleyville",
-   "tentative": false
-  },
-  {
-   "id": "g202",
-   "date": "2027-01-22",
-   "time": "",
-   "timeTBD": false,
-   "team": "18U-B",
-   "opponent": "Bradleyville Varsity",
-   "homeAway": "away",
-   "location": "Bradleyville",
-   "tentative": false
-  },
-  {
-   "id": "g205",
-   "date": "2027-01-25",
+   "id": "g157",
+   "date": "2027-01-19",
    "time": "6:00 PM",
    "timeTBD": false,
-   "team": "12U-B",
-   "opponent": "Crane 7th",
-   "homeAway": "away",
-   "location": "Crane",
-   "tentative": false
-  },
-  {
-   "id": "g206",
-   "date": "2027-01-25",
-   "time": "7:00 PM",
-   "timeTBD": false,
    "team": "14U-B",
-   "opponent": "Crane 8th",
+   "opponent": "McCauley Catholic Jr High",
    "homeAway": "away",
-   "location": "Crane",
+   "location": "",
    "tentative": false
   },
   {
-   "id": "g216",
-   "date": "2027-02-01",
+   "id": "g158",
+   "date": "2027-01-21",
    "time": "6:00 PM",
    "timeTBD": false,
    "team": "16U-G",
-   "opponent": "Bradleyville Varsity",
+   "opponent": "GDA JV",
    "homeAway": "home",
    "location": "Springfield, MO",
    "tentative": false
   },
   {
-   "id": "g217",
-   "date": "2027-02-01",
-   "time": "7:00 PM",
-   "timeTBD": false,
-   "team": "16U-B",
-   "opponent": "Bradleyville JV 2 quarters",
-   "homeAway": "home",
-   "location": "Springfield, MO",
-   "tentative": false
-  },
-  {
-   "id": "g218",
-   "date": "2027-02-01",
-   "time": "8:00 PM",
+   "id": "g160",
+   "date": "2027-01-22",
+   "time": "6:00 PM",
    "timeTBD": false,
    "team": "18U-B",
    "opponent": "Bradleyville Varsity",
-   "homeAway": "home",
-   "location": "Springfield, MO",
+   "homeAway": "away",
+   "location": "Bradleyville",
    "tentative": false
   },
   {
-   "id": "g232",
+   "id": "g159",
+   "date": "2027-01-22",
+   "time": "7:00 PM",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "Bradleyville JV (Possible half game)",
+   "homeAway": "away",
+   "location": "Bradleyville",
+   "tentative": true
+  },
+  {
+   "id": "g180",
+   "date": "2027-02-08",
+   "time": "6:00 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "Bradleyville",
+   "homeAway": "away",
+   "location": "Bradleyville School",
+   "tentative": false
+  },
+  {
+   "id": "g181",
    "date": "2027-02-09",
    "time": "6:00 PM",
    "timeTBD": false,
@@ -571,7 +1110,7 @@
    "tentative": false
   },
   {
-   "id": "g233",
+   "id": "g182",
    "date": "2027-02-09",
    "time": "6:00 PM",
    "timeTBD": false,
@@ -582,14 +1121,58 @@
    "tentative": false
   },
   {
-   "id": "g259",
-   "date": "2027-02-19",
+   "id": "g234",
+   "date": "2027-02-26",
    "time": "6:00 PM",
    "timeTBD": false,
    "team": "14U-B",
-   "opponent": "McCauley Catholic JrHigh",
+   "opponent": "14UB Mid Mo Mustangs",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g235",
+   "date": "2027-02-26",
+   "time": "7:00 PM",
+   "timeTBD": false,
+   "team": "18U-B",
+   "opponent": "18UB Mid Mo Mustangs",
+   "homeAway": "home",
+   "location": "Springfield, MO",
+   "tentative": false
+  },
+  {
+   "id": "g236",
+   "date": "2027-03-01",
+   "time": "5:00 PM",
+   "timeTBD": false,
+   "team": "16U-G",
+   "opponent": "14UG Spartans",
    "homeAway": "away",
-   "location": "Joplin",
+   "location": "Ashcroft gym",
+   "tentative": false
+  },
+  {
+   "id": "g237",
+   "date": "2027-03-01",
+   "time": "6:30 PM",
+   "timeTBD": false,
+   "team": "14U-B",
+   "opponent": "14UB Spartans",
+   "homeAway": "away",
+   "location": "Ashcroft gym",
+   "tentative": false
+  },
+  {
+   "id": "g238",
+   "date": "2027-03-01",
+   "time": "8:00 PM",
+   "timeTBD": false,
+   "team": "16U-B",
+   "opponent": "16UB Spartans",
+   "homeAway": "away",
+   "location": "Ashcroft gym",
    "tentative": false
   }
  ],
@@ -623,7 +1206,7 @@
     {
      "team": "10U-B",
      "dates": [
-      "2026-11-05",
+      "2026-11-06",
       "2026-11-06",
       "2026-11-07"
      ]
@@ -631,16 +1214,8 @@
     {
      "team": "12U-B",
      "dates": [
-      "2026-11-05",
       "2026-11-06",
-      "2026-11-07"
-     ]
-    },
-    {
-     "team": "12U-G",
-     "dates": [
-      "2026-11-05",
-      "2026-11-06",
+      "2026-11-07",
       "2026-11-07"
      ]
     },
@@ -656,6 +1231,7 @@
      "team": "16U-B",
      "dates": [
       "2026-11-05",
+      "2026-11-06",
       "2026-11-06",
       "2026-11-07"
      ]
@@ -673,6 +1249,7 @@
      "dates": [
       "2026-11-05",
       "2026-11-06",
+      "2026-11-06",
       "2026-11-07"
      ]
     }
@@ -683,14 +1260,27 @@
    "name": "Reed Springs Tournament",
    "kind": "tournament",
    "startDate": "2026-12-01",
-   "endDate": "2026-12-05",
+   "endDate": "2026-12-19",
    "location": "Reed Springs, MO \u00b7 20277 MO-413",
    "teams": [
+    {
+     "team": "12U-B",
+     "dates": [
+      "2026-12-16",
+      "2026-12-19"
+     ]
+    },
+    {
+     "team": "14U-B",
+     "dates": [
+      "2026-12-16",
+      "2026-12-19"
+     ]
+    },
     {
      "team": "16U-B",
      "dates": [
       "2026-12-01",
-      "2026-12-03",
       "2026-12-05"
      ]
     },
@@ -885,70 +1475,70 @@
    "id": "e8",
    "name": "Regionals",
    "kind": "postseason",
-   "startDate": "2027-02-25",
-   "endDate": "2027-02-27",
+   "startDate": "2027-02-18",
+   "endDate": "2027-02-20",
    "location": "Wichita, KS",
    "teams": [
     {
      "team": "10U-B",
      "dates": [
-      "2027-02-26",
-      "2027-02-26",
-      "2027-02-27"
+      "2027-02-19",
+      "2027-02-19",
+      "2027-02-20"
      ]
     },
     {
      "team": "12U-B",
      "dates": [
-      "2027-02-25",
-      "2027-02-26",
-      "2027-02-26",
-      "2027-02-27"
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-19",
+      "2027-02-20"
      ]
     },
     {
      "team": "12U-G",
      "dates": [
-      "2027-02-25",
-      "2027-02-26",
-      "2027-02-26",
-      "2027-02-27"
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-19",
+      "2027-02-20"
      ]
     },
     {
      "team": "14U-B",
      "dates": [
-      "2027-02-25",
-      "2027-02-26",
-      "2027-02-26",
-      "2027-02-27"
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-19",
+      "2027-02-20"
      ]
     },
     {
      "team": "16U-B",
      "dates": [
-      "2027-02-25",
-      "2027-02-26",
-      "2027-02-26",
-      "2027-02-27"
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-19",
+      "2027-02-20"
      ]
     },
     {
      "team": "16U-G",
      "dates": [
-      "2027-02-25",
-      "2027-02-26",
-      "2027-02-26",
-      "2027-02-27"
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-19",
+      "2027-02-20"
      ]
     },
     {
      "team": "18U-B",
      "dates": [
-      "2027-02-25",
-      "2027-02-26",
-      "2027-02-26",
-      "2027-02-27"
+      "2027-02-18",
+      "2027-02-19",
+      "2027-02-19",
+      "2027-02-20"
      ]
     }
    ]
@@ -1057,58 +1647,5 @@
    "name": "NEW YEAR'S DAY"
   }
  ],
- "coachNotes": [
-  {
-   "date": "2026-11-17",
-   "text": "greenfield Jamboree?"
-  },
-  {
-   "date": "2026-11-28",
-   "text": "Don working"
-  },
-  {
-   "date": "2026-11-29",
-   "text": "Don working"
-  },
-  {
-   "date": "2026-11-30",
-   "text": "Don working"
-  },
-  {
-   "date": "2026-12-02",
-   "text": "Don working"
-  },
-  {
-   "date": "2027-01-18",
-   "text": "Buffalo tournament?"
-  },
-  {
-   "date": "2027-01-19",
-   "text": "Buffalo tournament?"
-  },
-  {
-   "date": "2027-01-21",
-   "text": "Buffalo tournament?"
-  },
-  {
-   "date": "2027-01-23",
-   "text": "JR Recording?"
-  },
-  {
-   "date": "2027-02-15",
-   "text": "ILLNESS WILL HIT"
-  },
-  {
-   "date": "2027-02-16",
-   "text": "ILLNESS WILL HIT"
-  },
-  {
-   "date": "2027-02-17",
-   "text": "ILLNESS WILL HIT"
-  },
-  {
-   "date": "2027-02-18",
-   "text": "ILLNESS WILL HIT"
-  }
- ]
+ "coachNotes": []
 }
